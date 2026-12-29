@@ -1,11 +1,12 @@
 import type { Round } from '../types/quiz'
 import type { GameState } from '../stores/gameStore'
-import { formatDelta } from '../lib/gameLogic'
+import { ROULETTE_LABELS, formatDelta, getModeLabels } from '../lib/gameLogic'
 
 const RESULT_LABEL = { correct: '✓ верно', wrong: '✗ мимо', empty: '— пусто' } as const
 
 /** Полоса под вопросом/ответом: кто отвечает (Р1), выбор сладость/гадость (Р2), ставки (Р3) и начисленные баллы. */
 export function TeamStrip({ round, game }: { round: Round; game: GameState }) {
+  const modes = getModeLabels(round.type)
   const isAnswer = game.currentScreen === 'answer'
 
   if (round.type === 'music') {
@@ -39,9 +40,17 @@ export function TeamStrip({ round, game }: { round: Round; game: GameState }) {
         return (
           <div key={team.id} className="glass rounded-2xl px-4 py-2 flex items-center gap-3 text-lg">
             <span className="font-bold">{team.name}</span>
-            {round.type === 'trickOrTreat' && (
+            {modes && (
               <span className={`font-bold ${choice === 'trick' ? 'text-trick' : 'text-sweet'}`}>
-                {choice === 'trick' ? '💀 Гадость' : '🍬 Сладость'}
+                {modes[choice].emoji} {modes[choice].title}
+                {round.type === 'santaOrGrinch' && choice === 'trick' && game.victims[team.id] && (
+                  <> → {game.teams.find((t) => t.id === game.victims[team.id])?.name}</>
+                )}
+              </span>
+            )}
+            {game.spin && game.picks[team.id] && (
+              <span className="font-bold">
+                {ROULETTE_LABELS[game.picks[team.id]].emoji} {ROULETTE_LABELS[game.picks[team.id]].title}
               </span>
             )}
             {round.type === 'casino' && isAnswer && game.scored && (

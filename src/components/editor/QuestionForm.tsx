@@ -1,4 +1,5 @@
 import type { Question, RoundType } from '../../types/quiz'
+import { getModeLabels } from '../../lib/gameLogic'
 import { Field } from './Field'
 import { MediaField } from './MediaField'
 
@@ -15,8 +16,8 @@ export function QuestionForm({ question, roundType, onChange }: Props) {
     <div className="flex flex-col gap-4 max-w-xl">
       <h2 className="text-lg font-bold">{isMusic ? 'Трек' : 'Вопрос'}</h2>
 
-      {roundType === 'trickOrTreat' && (
-        <Field label="Номинал (вес вопроса, 1–5) — умножается в зависимости от «Сладость/Гадость»">
+      {getModeLabels(roundType) && (
+        <Field label="Номинал (вес вопроса, 1–5)">
           <input
             type="number"
             min={1}
@@ -25,6 +26,17 @@ export function QuestionForm({ question, roundType, onChange }: Props) {
             onChange={(e) => onChange({ price: e.target.value ? Number(e.target.value) : undefined })}
           />
         </Field>
+      )}
+
+      {roundType === 'casino' && (
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={question.roulette ?? false}
+            onChange={(e) => onChange({ roulette: e.target.checked || undefined })}
+          />
+          Рулетка вместо вопроса: красное, чёрное или зеро (текст и ответ не показываются)
+        </label>
       )}
 
       <Field label={isMusic ? 'Подпись на экране (необязательно)' : 'Текст вопроса'}>

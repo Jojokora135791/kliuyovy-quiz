@@ -11,7 +11,8 @@ type Props = {
 const ROUND_TYPES: { value: RoundType; hint: string }[] = [
   { value: 'music', hint: 'Раунд 1: треки по очереди, +1 за автора, +1 за трек' },
   { value: 'trickOrTreat', hint: 'Раунды 2.x: темы × вопросы, выбор сладость/гадость перед каждым' },
-  { value: 'casino', hint: 'Раунд 3: убираем темы, ставки, один вопрос (1 вопрос на тему)' },
+  { value: 'santaOrGrinch', hint: 'Темы × вопросы: Дед Мороз играет честно, Гринч крадёт номинал у выбранной жертвы' },
+  { value: 'casino', hint: 'Финал: перед каждым вопросом ставки. Вопрос можно сделать рулеткой (галочка в вопросе)' },
 ]
 
 const SCORING_FIELDS: { key: keyof TrickScoring; label: string }[] = [

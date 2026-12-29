@@ -1,16 +1,21 @@
 import { useCallback } from 'react'
-import type { AnswerResult, Quiz, TrickChoice } from '../types/quiz'
+import type { AnswerResult, Quiz, RouletteColor, TrickChoice } from '../types/quiz'
 import { perQuestionReset, useGameStore } from '../stores/gameStore'
 import {
   MUSIC_POINTS,
   computeCasinoDeltas,
+  computeGrinchDeltas,
+  computeRouletteDeltas,
   computeTrickDeltas,
+  defaultVictim,
   findQuestionLocation,
   getNextRound,
   getRoomRounds,
   getFlatQuestions,
   isRoundComplete,
   questionNominal,
+  ROULETTE_SPIN_MS,
+  ROULETTE_WHEEL,
 } from './gameLogic'
 
 /** Вся логика переходов и начисления баллов. Вызывается только со страницы ведущего. */
@@ -27,7 +32,7 @@ export function useGameController(quiz: Quiz | null) {
     if (!quiz) return
     const next = getNextRound(quiz, game.roomId, game.currentRoundId)
     if (next) {
-      game.update({ ...perQuestionReset, bets: {}, activeTeamIndex: null, attempts: 0 })
+      game.update({ ...perQuestionReset, bets: {}, picks: {}, activeTeamIndex: null, attempts: 0 })
       game.setScreen('rules', { roundId: next.id, questionId: null })
     } else {
       game.setScreen('end', { roundId: null, questionId: null })
@@ -49,9 +54,14 @@ export function useGameController(quiz: Quiz | null) {
           break
         }
         case 'trickOrTreat':
+        case 'santaOrGrinch':
           game.setScreen('choose', { questionId })
           break
         case 'casino':
+          if (round.categories.some((c) => c.questions.some((q) => q.id === questionId && q.roulette))) {
+            const number = ROULETTE_WHEEL[Math.floor(Math.random() * ROULETTE_WHEEL.length)]
+            game.update({ spin: { number, startedAt: Date.now() } })
+          }
           game.setScreen('question', { questionId })
           break
       }
@@ -70,7 +80,7 @@ export function useGameController(quiz: Quiz | null) {
   /** Финал: экран ставок перед вопросом — ставки обнуляются, тема вопроса уже известна. */
   const openCasinoBets = useCallback(
     (questionId: string) => {
-      game.update({ ...perQuestionReset, bets: {} })
+      game.update({ ...perQuestionReset, bets: {}, picks: {} })
       game.setScreen('casino-bets', { questionId })
     },
     [game],
@@ -114,9 +124,22 @@ export function useGameController(quiz: Quiz | null) {
     }
   }, [game])
 
-  // --- Раунды 2.x: сладость или гадость ---
+  // --- Раунды 2.x: выбор режима перед вопросом ---
   const setChoice = useCallback(
-    (teamId: string, choice: TrickChoice) => game.update({ choices: { ...game.choices, [teamId]: choice } }),
+    (teamId: string, choice: TrickChoice) => {
+      const victim = game.victims[teamId] ?? defaultVictim(game.teams, teamId)
+      game.update({
+        choices: { ...game.choices, [teamId]: choice },
+        ...(round?.type === 'santaOrGrinch' && choice === 'trick' && victim
+          ? { victims: { ...game.victims, [teamId]: victim } }
+          : {}),
+      })
+    },
+    [round, game],
+  )
+
+  const setVictim = useCallback(
+    (teamId: string, victimId: string) => game.update({ victims: { ...game.victims, [teamId]: victimId } }),
     [game],
   )
 
@@ -130,11 +153,17 @@ export function useGameController(quiz: Quiz | null) {
 
   const score = useCallback(() => {
     if (!round || game.scored) return
-    if (round.type === 'trickOrTreat') {
+    if (round.type === 'trickOrTreat' || round.type === 'santaOrGrinch') {
       const loc = quiz && game.currentQuestionId ? findQuestionLocation(quiz, game.currentQuestionId) : null
       if (!loc) return
       const nominal = questionNominal(loc.question, loc.index)
-      game.applyDeltas(computeTrickDeltas(round, nominal, game.teams, game.choices, game.results))
+      game.applyDeltas(
+        round.type === 'santaOrGrinch'
+          ? computeGrinchDeltas(nominal, game.teams, game.choices, game.victims, game.results)
+          : computeTrickDeltas(round, nominal, game.teams, game.choices, game.results),
+      )
+    } else if (round.type === 'casino' && game.spin) {
+      game.applyDeltas(computeRouletteDeltas(game.teams, game.bets, game.picks, game.spin.number))
     } else if (round.type === 'casino') {
       game.applyDeltas(computeCasinoDeltas(game.teams, game.bets, game.results))
     }
@@ -150,6 +179,15 @@ export function useGameController(quiz: Quiz | null) {
       game.update({ bets: { ...game.bets, [teamId]: bet } })
     },
     [game],
+  )
+
+  const setPick = useCallback(
+    (teamId: string, color: RouletteColor) => game.update({ picks: { ...game.picks, [teamId]: color } }),
+    [game],
+  )
+
+  const currentIsRoulette = Boolean(
+    quiz && game.currentQuestionId && findQuestionLocation(quiz, game.currentQuestionId)?.question.roulette,
   )
 
   const advance = useCallback(() => {
@@ -179,6 +217,8 @@ export function useGameController(quiz: Quiz | null) {
         game.setScreen('question')
         break
       case 'question':
+        // пока колесо крутится, случайный Space не должен раскрыть результат
+        if (game.spin && Date.now() < game.spin.startedAt + ROULETTE_SPIN_MS) break
         showAnswer()
         break
       case 'answer':
@@ -215,13 +255,13 @@ export function useGameController(quiz: Quiz | null) {
       case 'choose':
         return 'Показать вопрос'
       case 'question':
-        return 'Показать ответ'
+        return currentIsRoulette ? 'Показать результат' : 'Показать ответ'
       case 'answer':
         if (round?.type === 'music') return 'К доске'
         if (!game.scored) return 'Засчитать баллы'
         return round?.type === 'casino' ? (nextCasinoQuestion() ? 'К следующим ставкам' : 'Итоги') : 'К доске'
       case 'casino-bets':
-        return 'Показать вопрос'
+        return currentIsRoulette ? 'Крутить рулетку' : 'Показать вопрос'
       default:
         return 'Дальше'
     }
@@ -239,6 +279,8 @@ export function useGameController(quiz: Quiz | null) {
     awardMusic,
     passTurn,
     setChoice,
+    setVictim,
+    setPick,
     setResult,
     score,
     unscore,

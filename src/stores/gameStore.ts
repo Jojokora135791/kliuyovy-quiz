@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { AnswerResult, GameScreen, Team, TrickChoice } from '../types/quiz'
+import type { AnswerResult, GameScreen, RouletteColor, Team, TrickChoice } from '../types/quiz'
 import { createGameChannel } from '../lib/broadcast'
 
 export type GameState = {
@@ -24,10 +24,16 @@ export type GameState = {
 
   /** Сладость/гадость текущего вопроса по командам */
   choices: Record<string, TrickChoice>
+  /** Гринч: у кого команда крадёт баллы */
+  victims: Record<string, string>
   /** Исход текущего вопроса по командам (раунды 2 и 3) */
   results: Record<string, AnswerResult>
   /** Ставки «Казино» */
   bets: Record<string, number>
+  /** Рулетка: на что поставила команда */
+  picks: Record<string, RouletteColor>
+  /** Рулетка: выпавшее число и момент запуска — по ним пульт и табло крутят колесо синхронно */
+  spin: { number: number; startedAt: number } | null
   /** Баллы за текущий вопрос уже начислены */
   scored: boolean
   /** Сколько баллов получила каждая команда за текущий вопрос — для показа на табло и отмены */
@@ -51,8 +57,10 @@ type GameActions = {
 
 export type GameStore = GameState & GameActions
 
-export const perQuestionReset: Pick<GameState, 'choices' | 'results' | 'scored' | 'lastDeltas'> = {
+export const perQuestionReset: Pick<GameState, 'choices' | 'victims' | 'spin' | 'results' | 'scored' | 'lastDeltas'> = {
   choices: {},
+  victims: {},
+  spin: null,
   results: {},
   scored: false,
   lastDeltas: {},
@@ -73,6 +81,7 @@ const initialState: GameState = {
   nextTurnIndex: 0,
   attempts: 0,
   bets: {},
+  picks: {},
   ...perQuestionReset,
 }
 

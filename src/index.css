@@ -1,5 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Rubik+Wet+Paint&display=swap');
 
+/* Ruslan Display (SIL OFL) лежит в проекте, чтобы заголовки не зависели от интернета */
+@font-face {
+  font-family: 'Ruslan Display';
+  font-display: swap;
+  src: url('/fonts/ruslan-display-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Ruslan Display';
+  font-display: swap;
+  src: url('/fonts/ruslan-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,6 +22,9 @@
   --quiz-bg-color: #0c0a22;
   --quiz-primary-color: #ff8a3d;
   --quiz-accent-color: #a77bff;
+  --quiz-sweet-rgb: 255 155 210;
+  --quiz-trick-rgb: 124 242 156;
+  --quiz-heading-font: 'Rubik Wet Paint', 'Rubik', system-ui, sans-serif;
   --quiz-font-family: 'Rubik', system-ui, sans-serif;
 }
 
@@ -45,9 +62,94 @@ body {
     @apply bg-[#120e2e]/60 backdrop-blur-md border border-white/10 shadow-xl;
   }
   .stage-title {
-    @apply font-spooky text-quiz-primary drop-shadow-[0_0_18px_rgba(255,138,61,0.55)];
+    @apply font-spooky text-quiz-primary;
+    text-wrap: balance;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--quiz-primary-color) 55%, transparent));
   }
   .eyebrow {
     @apply text-sm md:text-lg font-bold uppercase tracking-[0.2em] text-quiz-accent;
   }
+
+  /* Базовый вид зимней панели: :where не повышает специфичность, поэтому рамки-подсветки из утилит работают */
+  :where([data-skin='winter']) .glass {
+    color: #12384a;
+    background: linear-gradient(135deg, rgb(224 242 251 / 0.92), rgb(204 238 224 / 0.9));
+    border-color: rgb(74 163 122 / 0.6);
+  }
+}
+
+/* --- Зимний стиль: красные кнопки, бледно-голубые панели с зеленью --- */
+[data-skin='winter'] {
+  --quiz-bg-color: #0a2030;
+}
+
+/* внутри светлой панели цвета темнее, чем на фоне, — иначе текст не читается */
+[data-skin='winter'] .glass {
+  --quiz-primary-color: #b8142b;
+  --quiz-accent-color: #14694a;
+  --quiz-sweet-rgb: 184 20 43;
+  --quiz-trick-rgb: 17 112 66;
+}
+
+[data-skin='winter'] .btn-primary {
+  color: #fff;
+  background: linear-gradient(#e0263c, #b8142b);
+  box-shadow: 0 0 24px -6px #ff4d5e;
+}
+[data-skin='winter'] .btn-secondary {
+  color: #fff;
+  background: #9c1428;
+  border-color: rgb(255 255 255 / 0.25);
+}
+[data-skin='winter'] .btn-secondary:hover {
+  background: #c01c34;
+}
+[data-skin='winter'] .btn-secondary[class*='bg-green'] {
+  background: #17794f !important;
+}
+
+[data-skin='winter'] .btn-secondary[class*='bg-red'] {
+  background: #b8142b !important;
+}
+/* кнопки ± у счёта */
+[data-skin='winter'] .glass button[class*='bg-red-500'] {
+  background: #b8142b;
+}
+[data-skin='winter'] .glass button[class*='bg-green-500/60'] {
+  background: #17794f;
+}
+
+/* клетки доски — тоже кнопки */
+[data-skin='winter'] .board-cell {
+  color: #fff;
+  background: linear-gradient(rgb(212 32 54 / 0.92), rgb(160 18 40 / 0.92));
+  border-color: rgb(214 240 250 / 0.75);
+}
+[data-skin='winter'] .board-cell:enabled:hover {
+  background: #e8384e;
+}
+
+[data-skin='winter'] .glass .chip-off {
+  color: #9c1428;
+  background: rgb(255 255 255 / 0.6);
+  border-color: rgb(156 20 40 / 0.35);
+}
+[data-skin='winter'] .glass .chip-off:hover:enabled {
+  background: #fff;
+}
+[data-skin='winter'] .glass .chip-on,
+[data-skin='winter'] .glass .chip.border-sweet {
+  color: #fff;
+  background: #b8142b;
+}
+[data-skin='winter'] .glass .chip.border-trick {
+  color: #fff;
+  background: #117042;
+}
+[data-skin='winter'] .glass .input {
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 0 0 1px rgb(74 163 122 / 0.5);
+}
+[data-skin='winter'] .glass .text-red-400 {
+  color: #c2182c;
 }

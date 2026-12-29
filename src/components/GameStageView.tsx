@@ -9,9 +9,10 @@ import { AnswerScreen } from './answer/AnswerScreen'
 import { EndScreen } from './scoreboard/EndScreen'
 import { ChooseScreen } from './trick/ChooseScreen'
 import { BetsScreen } from './casino/BetsScreen'
+import { RouletteScreen } from './casino/RouletteScreen'
 import { TeamStrip } from './TeamStrip'
 import { findQuestionLocation } from '../lib/gameLogic'
-import { backgroundStyle, resolveBackground } from '../lib/theme'
+import { backgroundStyle, resolveBackground, shade } from '../lib/theme'
 
 type Props = {
   quiz: Quiz
@@ -49,7 +50,7 @@ export function GameStageView({
   let content: ReactNode = null
   switch (game.currentScreen) {
     case 'intro':
-      content = <IntroScreen title={quiz.title} room={room} />
+      content = <IntroScreen title={quiz.title} room={room} emojis={quiz.theme.emojis} />
       break
     case 'rules':
       content = round ? <RulesScreen round={round} teams={game.teams} /> : null
@@ -69,7 +70,9 @@ export function GameStageView({
       break
     case 'question':
       content =
-        round && location ? (
+        location?.question.roulette && game.spin ? (
+          <RouletteScreen title={location.categoryTitle} spin={game.spin} />
+        ) : round && location ? (
           <QuestionScreen
             round={round}
             location={location}
@@ -85,7 +88,9 @@ export function GameStageView({
       break
     case 'answer':
       content =
-        round && location ? (
+        location?.question.roulette && game.spin ? (
+          <RouletteScreen title={location.categoryTitle} spin={game.spin} revealed />
+        ) : round && location ? (
           <AnswerScreen round={round} location={location} revealSoundUrl={quiz.sounds.reveal} playSounds={playSounds} />
         ) : null
       break
@@ -93,7 +98,7 @@ export function GameStageView({
       content = round && location ? <BetsScreen round={round} location={location} game={game} /> : null
       break
     case 'end':
-      content = <EndScreen teams={game.teams} />
+      content = <EndScreen teams={game.teams} emojis={quiz.theme.emojis} />
       break
   }
 
@@ -102,7 +107,13 @@ export function GameStageView({
   return (
     <div className="relative flex-1 w-full h-full overflow-hidden">
       <div className="absolute inset-0 scale-105" style={backgroundStyle(background)} />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0c0a22]/55 via-[#0c0a22]/70 to-[#0c0a22]/90" />
+      <div
+        className="absolute inset-0 "
+        style={{
+          backgroundImage: `linear-gradient(${shade(55)}, ${shade(70)}, ${shade(90)})`,
+          opacity: quiz.theme.overlay ?? 1,
+        }}
+      />
       <div className="relative z-10 h-full w-full flex flex-col">
         <div className="flex-1 min-h-0 flex">{content}</div>
         {showStrip && round && <TeamStrip round={round} game={game} />}

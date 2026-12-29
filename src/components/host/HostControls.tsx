@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react'
-import type { AnswerResult, Quiz } from '../../types/quiz'
+import type { AnswerResult, Quiz, RouletteColor } from '../../types/quiz'
 import type { useGameController } from '../../lib/useGameController'
 import {
   MUSIC_POINTS,
+  ROULETTE_LABELS,
   computeCasinoDeltas,
+  computeGrinchDeltas,
+  computeRouletteDeltas,
   computeTrickDeltas,
   findQuestionLocation,
   formatDelta,
+  getModeLabels,
   questionNominal,
 } from '../../lib/gameLogic'
 
@@ -20,11 +24,11 @@ export function HostControls({ quiz, controller }: { quiz: Quiz; controller: Con
 
   return (
     <div className="flex flex-col gap-3 pb-3">
-      {location && ['choose', 'question', 'answer'].includes(screen) && (
+      {location && !location.question.roulette && ['choose', 'question', 'answer'].includes(screen) && (
         <Panel title="Шпаргалка (видно только тебе)">
           <div className="text-sm opacity-70">
             {location.categoryTitle}
-            {round?.type === 'trickOrTreat' && ` · номинал ${questionNominal(location.question, location.index)}`}
+            {getModeLabels(round?.type) && ` · номинал ${questionNominal(location.question, location.index)}`}
           </div>
           <div className="text-lg font-bold text-quiz-primary">{location.question.answerText || '—'}</div>
           {location.question.author && (
@@ -46,13 +50,14 @@ export function HostControls({ quiz, controller }: { quiz: Quiz; controller: Con
         </Panel>
       )}
 
-      {round?.type === 'trickOrTreat' && ['choose', 'question'].includes(screen) && <ChoicePanel controller={controller} />}
+      {getModeLabels(round?.type) && ['choose', 'question'].includes(screen) && <ChoicePanel controller={controller} />}
       {round && round.type !== 'music' && screen === 'answer' && <ResultsPanel quiz={quiz} controller={controller} />}
 
-      {round?.type === 'casino' && screen === 'casino-bets' && <BetsPanel controller={controller} />}
+      {round?.type === 'casino' && screen === 'casino-bets' && <BetsPanel controller={controller} roulette={location?.question.roulette} />}
 
       {screen === 'board' && <Hint>Кликни по клетке на доске, чтобы открыть вопрос.</Hint>}
-      {screen === 'question' && round?.type !== 'music' && (
+      {screen === 'question' && game.spin && <Hint>Дождись, пока колесо остановится, потом «Показать результат».</Hint>}
+      {screen === 'question' && round?.type !== 'music' && !game.spin && (
         <Hint>Запусти таймер. Когда время выйдет — «Показать ответ».</Hint>
       )}
     </div>
@@ -95,30 +100,51 @@ function MusicPanel({ controller }: { controller: Controller }) {
 }
 
 function ChoicePanel({ controller }: { controller: Controller }) {
-  const { game, setChoice } = controller
+  const { game, round, setChoice, setVictim } = controller
+  const modes = getModeLabels(round?.type)
+  if (!modes) return null
+  const isGrinch = round?.type === 'santaOrGrinch'
   return (
-    <Panel title="Сладость или гадость?">
+    <Panel title={`${modes.sweet.title} или ${modes.trick.title.toLowerCase()}?`}>
       {game.teams.map((t) => {
         const choice = game.choices[t.id]
         return (
-          <div key={t.id} className="flex items-center gap-2">
+          <div key={t.id} className="flex flex-wrap items-center gap-2">
             <span className="flex-1 truncate font-semibold">{t.name}</span>
             <button
               className={`chip ${choice === 'sweet' ? 'border-sweet bg-sweet/25 text-sweet' : 'chip-off'}`}
               onClick={() => setChoice(t.id, 'sweet')}
             >
-              🍬 Сладость
+              {modes.sweet.emoji} {modes.sweet.title}
             </button>
             <button
               className={`chip ${choice === 'trick' ? 'border-trick bg-trick/20 text-trick' : 'chip-off'}`}
               onClick={() => setChoice(t.id, 'trick')}
             >
-              💀 Гадость
+              {modes.trick.emoji} {modes.trick.title}
             </button>
+            {isGrinch && choice === 'trick' && (
+              <label className="w-full flex items-center gap-2 text-sm">
+                <span className="opacity-70">крадёт у</span>
+                <select
+                  className="input !w-auto flex-1 !py-1"
+                  value={game.victims[t.id] ?? ''}
+                  onChange={(e) => setVictim(t.id, e.target.value)}
+                >
+                  {game.teams
+                    .filter((v) => v.id !== t.id)
+                    .map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.name} ({v.score})
+                      </option>
+                    ))}
+                </select>
+              </label>
+            )}
           </div>
         )
       })}
-      <div className="text-xs opacity-60">Не выбрали — считается «Сладость».</div>
+      <div className="text-xs opacity-60">Не выбрали — считается «{modes.sweet.title}».</div>
     </Panel>
   )
 }
@@ -133,15 +159,21 @@ function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller
   const { game, round, setResult, score, unscore } = controller
   if (!round) return null
   const isCasino = round.type === 'casino'
+  const modes = getModeLabels(round.type)
+  const spin = game.spin
   const loc = game.currentQuestionId ? findQuestionLocation(quiz, game.currentQuestionId) : null
   const nominal = loc ? questionNominal(loc.question, loc.index) : 1
-  const preview = isCasino
+  const preview = spin
+    ? computeRouletteDeltas(game.teams, game.bets, game.picks, spin.number)
+    : round.type === 'santaOrGrinch'
+    ? computeGrinchDeltas(nominal, game.teams, game.choices, game.victims, game.results)
+    : isCasino
     ? computeCasinoDeltas(game.teams, game.bets, game.results)
     : computeTrickDeltas(round, nominal, game.teams, game.choices, game.results)
   const deltas = game.scored ? game.lastDeltas : preview
 
   return (
-    <Panel title={isCasino ? 'Кто ответил верно?' : `Кто ответил верно? Номинал ${nominal}`}>
+    <Panel title={spin ? 'Рулетка — баллы считаются сами' : isCasino ? 'Кто ответил верно?' : `Кто ответил верно? Номинал ${nominal}`}>
       {game.teams.map((t) => {
         const result = game.results[t.id]
         const choice = game.choices[t.id] ?? 'sweet'
@@ -150,10 +182,11 @@ function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller
             <span className="flex-1 truncate font-semibold">
               {t.name}{' '}
               <span className="text-xs opacity-70">
-                {isCasino ? `ставка ${game.bets[t.id] ?? 0}` : choice === 'trick' ? '💀' : '🍬'}
+                {isCasino ? `ставка ${game.bets[t.id] ?? 0}` : modes?.[choice].emoji}
+                {spin && ` ${game.picks[t.id] ? ROULETTE_LABELS[game.picks[t.id]].emoji : '· без цвета'}`}
               </span>
             </span>
-            {RESULTS.filter((r) => !isCasino || r.value !== 'empty').map((r) => (
+            {!spin && RESULTS.filter((r) => !isCasino || r.value !== 'empty').map((r) => (
               <button
                 key={r.value}
                 disabled={game.scored}
@@ -174,7 +207,7 @@ function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller
         )
       })}
       <div className="text-xs opacity-60">
-        {isCasino ? 'Не отмечено «✓» — ставка вычитается.' : 'Не отмечено — считается «нет ответа».'}
+        {spin ? 'Ставка без выбранного цвета не играет.' : isCasino ? 'Не отмечено «✓» — ставка вычитается.' : 'Не отмечено — считается «нет ответа».'}
       </div>
       {game.scored ? (
         <button className="btn-secondary" onClick={unscore}>
@@ -189,12 +222,15 @@ function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller
   )
 }
 
-function BetsPanel({ controller }: { controller: Controller }) {
-  const { game, setBet } = controller
+const ROULETTE_COLORS: RouletteColor[] = ['red', 'black', 'zero']
+
+function BetsPanel({ controller, roulette }: { controller: Controller; roulette?: boolean }) {
+  const { game, setBet, setPick } = controller
   return (
     <Panel title="Ставки на этот вопрос (на табло суммы скрыты)">
       {game.teams.map((t) => (
-        <label key={t.id} className="flex items-center gap-2">
+        <div key={t.id} className="flex flex-col gap-1">
+        <label className="flex items-center gap-2">
           <span className="flex-1 truncate font-semibold">{t.name}</span>
           <span className="text-xs opacity-60">счёт {t.score}</span>
           <input
@@ -205,6 +241,20 @@ function BetsPanel({ controller }: { controller: Controller }) {
             onChange={(e) => setBet(t.id, Number(e.target.value))}
           />
         </label>
+          {roulette && (
+            <div className="flex gap-1">
+              {ROULETTE_COLORS.map((c) => (
+                <button
+                  key={c}
+                  className={`chip flex-1 ${game.picks[t.id] === c ? 'chip-on border-quiz-primary bg-quiz-primary/25' : 'chip-off'}`}
+                  onClick={() => setPick(t.id, c)}
+                >
+                  {ROULETTE_LABELS[c].emoji} {ROULETTE_LABELS[c].title}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       ))}
     </Panel>
   )
