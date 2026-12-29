@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Quiz } from '../../types/quiz'
 import type { Selection } from '../../types/editor'
+import { getModeLabels } from '../../lib/gameLogic'
 import * as M from '../../lib/quizMutations'
 
 type Props = {
@@ -100,7 +101,7 @@ export function EditorTree({ quiz, selection, onSelect, mutate }: Props) {
                           disableUp={qi === 0}
                           disableDown={qi === cat.questions.length - 1}
                         >
-                          {round.type === 'trickOrTreat' ? `[${q.price ?? qi + 1}]` : `${qi + 1}.`} {q.text.slice(0, 24) || '(пусто)'}
+                          {getModeLabels(round.type) ? `[${q.price ?? qi + 1}]` : `${qi + 1}.`} {q.text.slice(0, 24) || '(пусто)'}
                         </Row>
                       ))}
                       <button

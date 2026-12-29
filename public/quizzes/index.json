@@ -1,5 +1,10 @@
 [
   {
+    "id": "new-year",
+    "title": "Клюевый квиз. Новый год",
+    "file": "/quizzes/new-year.json"
+  },
+  {
     "id": "autumn-time",
     "title": "Клюевый квиз 3.0. Autumn Time",
     "file": "/quizzes/autumn-time.json"

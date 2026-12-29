@@ -79,6 +79,34 @@ export function QuizSettingsForm({ quiz, onChange, onThemeChange, onSoundsChange
           onChange={(e) => onThemeChange({ fontFamily: e.target.value || undefined })}
         />
       </Field>
+      <Field label="Стиль кнопок и панелей">
+        <select
+          className="input"
+          value={quiz.theme.skin ?? ''}
+          onChange={(e) => onThemeChange({ skin: e.target.value === 'winter' ? 'winter' : undefined })}
+        >
+          <option value="">Тёмный</option>
+          <option value="winter">Зимний: красные кнопки, бледно-голубые панели</option>
+        </select>
+      </Field>
+      <Field label="Шрифт заголовков (CSS font-family)">
+        <input
+          className="input"
+          value={quiz.theme.headingFont ?? ''}
+          onChange={(e) => onThemeChange({ headingFont: e.target.value || undefined })}
+        />
+      </Field>
+      <Field label="Затемнение фона под текстом (0 — нет, 1 — максимум)">
+        <input
+          type="number"
+          min={0}
+          max={1}
+          step={0.1}
+          className="input w-28"
+          value={quiz.theme.overlay ?? 1}
+          onChange={(e) => onThemeChange({ overlay: Number(e.target.value) })}
+        />
+      </Field>
       <div className="flex gap-6">
         <Field label="Основной цвет">
           <input

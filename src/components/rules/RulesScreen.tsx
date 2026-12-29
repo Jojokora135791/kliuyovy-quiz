@@ -1,5 +1,5 @@
 import type { Round, Team } from '../../types/quiz'
-import { DEFAULT_TRICK_SCORING, MUSIC_POINTS, ROUND_TYPE_LABELS, formatDelta, formatMultiplier } from '../../lib/gameLogic'
+import { DEFAULT_TRICK_SCORING, getModeLabels, MUSIC_POINTS, ROUND_TYPE_LABELS, formatDelta, formatMultiplier } from '../../lib/gameLogic'
 
 export function RulesScreen({ round, teams = [] }: { round: Round; teams?: Team[] }) {
   return (
@@ -29,6 +29,7 @@ export function RulesScreen({ round, teams = [] }: { round: Round; teams?: Team[
         </>
       )}
       {round.type === 'trickOrTreat' && <TrickScoringTable round={round} />}
+      {round.type === 'santaOrGrinch' && <GrinchScoringTable />}
     </div>
   )
 }
@@ -38,6 +39,45 @@ function ScoreCard({ title, value }: { title: string; value: string }) {
     <div className="glass rounded-2xl px-6 py-4 min-w-48">
       <div className="text-4xl font-black text-quiz-primary">{value}</div>
       <div className="text-lg opacity-80">{title}</div>
+    </div>
+  )
+}
+
+/** Таблица «Дед Мороз / Гринч». С nominal показывает конкретные баллы за вопрос. */
+export function GrinchScoringTable({ nominal }: { nominal?: number }) {
+  const modes = getModeLabels('santaOrGrinch')!
+  const plus = nominal === undefined ? '+номинал' : `+${nominal}`
+  const minus = nominal === undefined ? '−номинал' : `−${nominal}`
+  const cols = [
+    { ...modes.sweet, hint: 'играем честно', color: 'text-sweet', rows: [['Верно', plus], ['Неверно или молчим', '0']] },
+    {
+      ...modes.trick,
+      hint: 'выбираем жертву',
+      color: 'text-trick',
+      rows: [
+        ['Верно', plus],
+        ['…и крадём у жертвы', plus],
+        ['Неверно или молчим', minus],
+        ['…и жертва получает', plus],
+      ],
+    },
+  ]
+  return (
+    <div className="grid grid-cols-2 gap-4 text-lg md:text-xl">
+      {cols.map((c) => (
+        <div key={c.title} className="glass rounded-2xl px-6 py-4 min-w-80">
+          <div className={`font-spooky text-4xl ${c.color}`}>
+            {c.emoji} {c.title}
+          </div>
+          <div className="text-sm uppercase tracking-widest opacity-60 mb-2">{c.hint}</div>
+          {c.rows.map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-6">
+              <span className="opacity-80">{label}</span>
+              <span className="font-black whitespace-nowrap">{value}</span>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

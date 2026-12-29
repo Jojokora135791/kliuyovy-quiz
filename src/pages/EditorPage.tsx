@@ -3,7 +3,7 @@ import type { Quiz } from '../types/quiz'
 import type { Selection } from '../types/editor'
 import { useQuizStore } from '../stores/quizStore'
 import { loadJSON, saveJSON } from '../lib/persist'
-import { applyQuizTheme, backgroundStyle } from '../lib/theme'
+import { applyQuizTheme, backgroundStyle, shade } from '../lib/theme'
 import * as M from '../lib/quizMutations'
 import { EditorTree } from '../components/editor/EditorTree'
 import { QuizSettingsForm } from '../components/editor/QuizSettingsForm'
@@ -173,7 +173,7 @@ export function EditorPage() {
             className="aspect-video rounded-xl overflow-hidden border border-white/10 relative bg-black/40"
           >
             <div className="absolute inset-0" style={backgroundStyle(question?.background ?? round?.background ?? draft.theme.background)} />
-            <div className="absolute inset-0 bg-[#0c0a22]/75" />
+            <div className="absolute inset-0" style={{ background: shade(75) }} />
             <div className="absolute inset-0 origin-top-left scale-[0.4] w-[250%] h-[250%] flex">
             {selection.kind === 'round' && round && (
               <div className="absolute inset-0 flex">

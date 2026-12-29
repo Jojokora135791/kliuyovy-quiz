@@ -2,11 +2,11 @@ import type { Team } from '../../types/quiz'
 
 const MEDALS = ['🥇', '🥈', '🥉']
 
-export function EndScreen({ teams }: { teams: Team[] }) {
+export function EndScreen({ teams, emojis = ['🎃', '🍂'] }: { teams: Team[]; emojis?: [string, string] }) {
   const sorted = [...teams].sort((a, b) => b.score - a.score)
   return (
     <div className="flex flex-col items-center justify-center w-full h-full gap-8 px-16 text-center">
-      <div className="eyebrow">🎃 Итоги 🍂</div>
+      <div className="eyebrow">{emojis[0]} Итоги {emojis[1]}</div>
       <h2 className="stage-title text-6xl md:text-8xl">Игра окончена</h2>
       <div className="flex flex-col gap-3 w-full max-w-2xl">
         {sorted.map((team, i) => (

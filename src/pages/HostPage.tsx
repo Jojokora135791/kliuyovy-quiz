@@ -9,6 +9,7 @@ import { Scoreboard } from '../components/scoreboard/Scoreboard'
 import { HostControls } from '../components/host/HostControls'
 import { toggleFullscreen } from '../lib/fullscreen'
 import { BackgroundMusic } from '../components/host/BackgroundMusic'
+import { shade } from '../lib/theme'
 import { getRoomRounds, isPickScreen } from '../lib/gameLogic'
 
 export function HostPage() {
@@ -62,7 +63,7 @@ export function HostPage() {
     game.currentScreen === 'question' && game.activeTeamIndex !== null ? game.teams[game.activeTeamIndex]?.id : null
 
   return (
-    <div className="h-screen w-screen flex flex-col font-quiz bg-[#0c0a22] text-white">
+    <div className="h-screen w-screen flex flex-col font-quiz bg-quiz-bg text-white">
       <div className="flex items-center gap-3 px-4 pt-2">
         <span className="font-spooky text-xl text-quiz-primary">Пульт ведущего</span>
         {room && <span className="chip border-quiz-accent/50 text-quiz-accent">Комната: {room.title}</span>}
@@ -118,7 +119,7 @@ export function HostPage() {
         </div>
 
         <RoundJump quiz={quiz} roomId={game.roomId} currentRoundId={game.currentRoundId} onJump={(id) => {
-          game.update({ ...perQuestionReset, bets: {}, activeTeamIndex: null })
+          game.update({ ...perQuestionReset, bets: {}, picks: {}, activeTeamIndex: null })
           game.setScreen('rules', { roundId: id, questionId: null })
         }} />
 
@@ -181,7 +182,7 @@ function TeamSetupForm({
   return (
     <div
       className="h-screen w-screen flex items-center justify-center font-quiz text-white bg-cover bg-center overflow-y-auto"
-      style={{ backgroundImage: 'linear-gradient(rgba(12,10,34,.7), rgba(12,10,34,.92)), url(/media/bg-forest.jpg)' }}
+      style={{ backgroundImage: `linear-gradient(${shade(70)}, ${shade(92)}), url(${quiz.theme.background?.startsWith('/') ? quiz.theme.background : '/media/bg-forest.jpg'})` }}
     >
       <div className="glass rounded-3xl flex flex-col gap-6 w-full max-w-xl p-8 my-8">
         <h1 className="stage-title text-4xl text-center">{quiz.title}</h1>

@@ -29,7 +29,7 @@ function Cell({
       className={`w-full h-full min-h-0 rounded-2xl font-black flex items-center justify-center border-2 transition-colors ${
         played
           ? 'border-white/5 bg-black/35 text-transparent cursor-default'
-          : `glass border-quiz-primary/50 text-quiz-primary ${
+          : `glass board-cell border-quiz-primary/50 text-quiz-primary ${
               interactive ? 'hover:bg-quiz-primary/25 hover:border-quiz-primary cursor-pointer' : ''
             }`
       } ${className}`}

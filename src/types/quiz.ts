@@ -13,6 +13,14 @@ export type Theme = {
   fontFamily?: string
   primaryColor?: string
   accentColor?: string
+  /** Готовый стиль кнопок и панелей: winter — красные кнопки, бледно-голубые панели с зеленью. Пусто — тёмный */
+  skin?: 'winter'
+  /** Шрифт крупных заголовков (CSS font-family) */
+  headingFont?: string
+  /** Пара эмодзи вокруг приветствия и итогов */
+  emojis?: [string, string]
+  /** Затемнение фона под текстом: 0 — нет, 1 — максимум (по умолчанию) */
+  overlay?: number
 }
 
 export type Question = {
@@ -27,6 +35,8 @@ export type Question = {
   author?: string
   background?: string
   sound?: string
+  /** Только для casino: вместо вопроса крутится рулетка, команды ставят на красное / чёрное / зеро */
+  roulette?: boolean
 }
 
 export type Category = {
@@ -38,9 +48,10 @@ export type Category = {
 /**
  * music        — Раунд 1: угадать музыку друг друга, команды отвечают по очереди
  * trickOrTreat — Раунды 2.1 / 2.2: перед каждым вопросом команды выбирают «Сладость» или «Гадость»
+ * santaOrGrinch — перед вопросом команды выбирают: «Дед Мороз» (безопасно) или «Гринч» (кража баллов у жертвы)
  * casino       — Финал: вопросы по темам по очереди, перед каждым команды ставят баллы
  */
-export type RoundType = 'music' | 'trickOrTreat' | 'casino'
+export type RoundType = 'music' | 'trickOrTreat' | 'santaOrGrinch' | 'casino'
 
 /** Множители номинала вопроса за исход в раунде «Сладость или гадость». Итог = множитель × номинал. */
 export type TrickScoring = {
@@ -103,7 +114,7 @@ export type GameScreen =
   | 'intro'
   | 'rules'
   | 'board'
-  /** trickOrTreat: команды выбирают «Сладость»/«Гадость» перед вопросом */
+  /** trickOrTreat / santaOrGrinch: команды выбирают режим перед вопросом */
   | 'choose'
   | 'question'
   | 'answer'
@@ -111,5 +122,7 @@ export type GameScreen =
   | 'casino-bets'
   | 'end'
 
+/** sweet — безопасный режим (Сладость / Дед Мороз), trick — рискованный (Гадость / Гринч) */
 export type TrickChoice = 'sweet' | 'trick'
+export type RouletteColor = 'red' | 'black' | 'zero'
 export type AnswerResult = 'correct' | 'wrong' | 'empty'

@@ -2,10 +2,17 @@ import type { CSSProperties } from 'react'
 import type { Theme } from '../types/quiz'
 
 export function applyQuizTheme(theme: Theme) {
+  document.documentElement.dataset.skin = theme.skin ?? 'dark'
   const root = document.documentElement.style
   root.setProperty('--quiz-primary-color', theme.primaryColor ?? '#ff8a3d')
   root.setProperty('--quiz-accent-color', theme.accentColor ?? '#a77bff')
+  root.setProperty('--quiz-heading-font', theme.headingFont ?? "'Rubik Wet Paint', 'Rubik', system-ui, sans-serif")
   root.setProperty('--quiz-font-family', theme.fontFamily ?? "'Rubik', system-ui, sans-serif")
+}
+
+/** Полупрозрачный цвет подложки темы — для затемнения фоновых картинок. */
+export function shade(percent: number) {
+  return `color-mix(in srgb, var(--quiz-bg-color) ${percent}%, transparent)`
 }
 
 function isImageUrl(value: string) {

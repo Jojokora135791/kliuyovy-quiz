@@ -1,0 +1,464 @@
+{
+  "id": "new-year",
+  "title": "Клюевый квиз. Новый год",
+  "theme": {
+    "background": "/media/new-year/bg/village.webp",
+    "fontFamily": "'Rubik', system-ui, sans-serif",
+    "headingFont": "'Ruslan Display', 'Rubik', system-ui, sans-serif",
+    "primaryColor": "#ffd166",
+    "accentColor": "#a8ecd0",
+    "skin": "winter",
+    "emojis": [
+      "🎄",
+      "❄️"
+    ],
+    "overlay": 0.7
+  },
+  "defaultTimerSeconds": 30,
+  "sounds": {},
+  "rooms": [],
+  "rounds": [
+    {
+      "id": "r1",
+      "title": "Раунд 1. Угадай мелодию",
+      "type": "music",
+      "background": "/media/new-year/bg/village.webp",
+      "rulesText": "Команды отвечают строго по очереди — каждый трек начинает следующая команда.\nНе угадали — 0 баллов, и ход переходит следующей команде.",
+      "categories": [
+        {
+          "id": "r1-c1",
+          "title": "Список треков от друзей",
+          "questions": [
+            {
+              "id": "r1-q1",
+              "text": "Трек №1",
+              "author": "Лиза Ф.",
+              "answerText": "RAYE — Life Boat",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/7BguGjelfXyHttxhfQVxzr"
+              }
+            },
+            {
+              "id": "r1-q2",
+              "text": "Трек №2",
+              "author": "Олег Саб.",
+              "answerText": "Сыновья России — Кто пчёлок уважает",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/5885376/track/44023512"
+              }
+            },
+            {
+              "id": "r1-q3",
+              "text": "Трек №3",
+              "author": "Артём Кл.",
+              "answerText": "Tainy, Bad Bunny — MOJABI GHOST",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/46YjJXVXWHlQ21odKktg5e"
+              }
+            },
+            {
+              "id": "r1-q4",
+              "text": "Трек №4",
+              "author": "Полина М.",
+              "answerText": "Nick Cave & The Bad Seeds — O Children",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/210905/track/463836"
+              }
+            },
+            {
+              "id": "r1-q5",
+              "text": "Трек №5",
+              "author": "Олег Сыч.",
+              "answerText": "FEDUK, BMB SpaceKid — Останься",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/7LopYxge9Ejvgkbf2IT5zp"
+              }
+            },
+            {
+              "id": "r1-q6",
+              "text": "Трек №6",
+              "author": "Алена З.",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r1-q7",
+              "text": "Трек №7",
+              "author": "Таня Саб.",
+              "answerText": "Abe Parker — Live, Laugh, Love",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/29639489/track/122323230"
+              }
+            },
+            {
+              "id": "r1-q8",
+              "text": "Трек №8",
+              "author": "Олег Кл.",
+              "answerText": "dudeontheguitar, jeltoksan., Daiynball, Ruslan Tai — Obal oilar-ai",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/2juNYzGgg0xI0h3C403bQN"
+              }
+            },
+            {
+              "id": "r1-q9",
+              "text": "Трек №9",
+              "author": "Саша О.",
+              "answerText": "Алла Пугачёва, Кристина Орбакайте — Опять метель",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/63102/track/54376671"
+              }
+            },
+            {
+              "id": "r1-q10",
+              "text": "Трек №10",
+              "author": "Олег Сыч.",
+              "answerText": "Хаски — Божья коровка",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/5oFWQXps9jXaK9mGuxmrk1"
+              }
+            },
+            {
+              "id": "r1-q11",
+              "text": "Трек №11",
+              "author": "Лиза Ф.",
+              "answerText": "О!нет — Не переживай",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/3q5jKdmkn3vnW6nyzGZkJk"
+              }
+            },
+            {
+              "id": "r1-q12",
+              "text": "Трек №12",
+              "author": "Олег Кл.",
+              "answerText": "Charlie Noordewier — Joy and Despair (Acoustic)",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/7Fjwn5oH6QcjrkHKCCfZyA"
+              }
+            },
+            {
+              "id": "r1-q13",
+              "text": "Трек №13",
+              "author": "Таня Саб.",
+              "answerText": "YASMI — Сайга",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/45160854/track/156929653"
+              }
+            },
+            {
+              "id": "r1-q14",
+              "text": "Трек №14",
+              "author": "Алена З.",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r1-q15",
+              "text": "Трек №15",
+              "author": "Саша О.",
+              "answerText": "FINNE — My Moon My Man (кавер на Feist)",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/44958720/track/158284860"
+              }
+            },
+            {
+              "id": "r1-q16",
+              "text": "Трек №16",
+              "author": "Артём Кл.",
+              "answerText": "Travis Scott — Burn This Shit Down (GTA VI)",
+              "media": {
+                "type": "embed",
+                "url": "https://open.spotify.com/track/30YpKShBDGUAGfUx2BfVIb"
+              }
+            },
+            {
+              "id": "r1-q17",
+              "text": "Трек №17",
+              "author": "Полина М.",
+              "answerText": "Marvin Gaye, Tammi Terrell — Ain’t No Mountain High Enough",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/5728641/track/3487"
+              }
+            },
+            {
+              "id": "r1-q18",
+              "text": "Трек №18",
+              "author": "Олег Саб.",
+              "answerText": "Доктор Александров — Stop Narcotics",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/42389520/track/111124021"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Раунд 2. Дед Мороз или Гринч",
+      "type": "santaOrGrinch",
+      "background": "/media/new-year/bg/forest.webp",
+      "timerSeconds": 30,
+      "rulesText": "Темы от друзей, каждый вопрос стоит от 1 до 5 баллов — это его номинал.\nПеред вопросом каждая команда решает, кто она сегодня.",
+      "categories": [
+        {
+          "id": "r2-c1",
+          "title": "Поздравляю, вы банкрот",
+          "questions": [
+            {
+              "id": "r2-c1-q1",
+              "price": 1,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c1-q2",
+              "price": 2,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c1-q3",
+              "price": 3,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c1-q4",
+              "price": 4,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c1-q5",
+              "price": 5,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r2-c2",
+          "title": "Дыцн-дыцн",
+          "questions": [
+            {
+              "id": "r2-c2-q1",
+              "price": 1,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c2-q2",
+              "price": 2,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c2-q3",
+              "price": 3,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c2-q4",
+              "price": 4,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c2-q5",
+              "price": 5,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r2-c3",
+          "title": "Привет Барби",
+          "questions": [
+            {
+              "id": "r2-c3-q1",
+              "price": 1,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c3-q2",
+              "price": 2,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c3-q3",
+              "price": 3,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c3-q4",
+              "price": 4,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c3-q5",
+              "price": 5,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r2-c4",
+          "title": "Елки Иголки",
+          "questions": [
+            {
+              "id": "r2-c4-q1",
+              "price": 1,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c4-q2",
+              "price": 2,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c4-q3",
+              "price": 3,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c4-q4",
+              "price": 4,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c4-q5",
+              "price": 5,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r2-c5",
+          "title": "Ромашковая долина",
+          "questions": [
+            {
+              "id": "r2-c5-q1",
+              "price": 1,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c5-q2",
+              "price": 2,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c5-q3",
+              "price": 3,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c5-q4",
+              "price": 4,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            },
+            {
+              "id": "r2-c5-q5",
+              "price": 5,
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Финал. Последний мандарин",
+      "type": "casino",
+      "background": "/media/new-year/bg/city.webp",
+      "timerSeconds": 60,
+      "rulesText": "4 вопроса и рулетка.\nПеред вопросом команды узнают тему и ставят сколько угодно баллов. Верно — плюс ставка, неверно — минус ставка.\nВ конце — рулетка: красное и чёрное дают ставку, зеро — ставку ×10.",
+      "categories": [
+        {
+          "id": "r3-c1",
+          "title": "Позовите Олега",
+          "questions": [
+            {
+              "id": "r3-c1-q1",
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r3-c2",
+          "title": "Заведение по вывеске",
+          "questions": [
+            {
+              "id": "r3-c2-q1",
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r3-c3",
+          "title": "Валюха, едрит твою",
+          "questions": [
+            {
+              "id": "r3-c3-q1",
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r3-c4",
+          "title": "Планировочку надо поправить",
+          "questions": [
+            {
+              "id": "r3-c4-q1",
+              "text": "— заполнить",
+              "answerText": "— заполнить"
+            }
+          ]
+        },
+        {
+          "id": "r3-c5",
+          "title": "Обмануть эту гребаную ракетку",
+          "questions": [
+            {
+              "id": "r3-c5-q1",
+              "text": "",
+              "roulette": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
