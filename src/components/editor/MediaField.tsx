@@ -11,6 +11,8 @@ const MEDIA_TYPES: { value: MediaType; label: string }[] = [
   { value: 'audio', label: 'Аудио' },
   { value: 'video', label: 'Видео' },
   { value: 'youtube', label: 'YouTube' },
+  { value: 'tiktok', label: 'TikTok' },
+  { value: 'instagram', label: 'Instagram' },
   { value: 'embed', label: 'Spotify / Яндекс.Музыка' },
 ]
 
@@ -48,6 +50,10 @@ export function MediaField({ label, media, onChange }: Props) {
           placeholder={
             media.type === 'youtube'
               ? 'https://youtu.be/...'
+              : media.type === 'tiktok'
+                ? 'https://www.tiktok.com/@автор/video/...'
+              : media.type === 'instagram'
+                ? 'https://www.instagram.com/p/...'
               : media.type === 'embed'
                 ? 'https://open.spotify.com/track/... или https://music.yandex.ru/album/.../track/...'
                 : 'URL или /media/файл (положи файл в /public/media)'

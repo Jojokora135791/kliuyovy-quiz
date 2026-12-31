@@ -203,3 +203,13 @@ export function formatMultiplier(m: number) {
   if (m === 0) return '0'
   return `${m < 0 ? '−' : '+'}${Math.abs(m) === 1 ? '' : `${Math.abs(m)} × `}номинал`
 }
+
+export function optionLetter(index: number) {
+  return 'АБВГДЕ'[index] ?? String(index + 1)
+}
+
+/** Ответ с буквой варианта, если у вопроса есть варианты: «Б. Копатыч» */
+export function answerLabel(question: Question) {
+  const i = question.options?.indexOf(question.answerText ?? '') ?? -1
+  return i >= 0 ? `${optionLetter(i)}. ${question.answerText}` : question.answerText
+}

@@ -35,8 +35,8 @@
               "author": "Лиза Ф.",
               "answerText": "RAYE — Life Boat",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/7BguGjelfXyHttxhfQVxzr"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=JOs_LvCMpXI"
               }
             },
             {
@@ -55,8 +55,8 @@
               "author": "Артём Кл.",
               "answerText": "Tainy, Bad Bunny — MOJABI GHOST",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/46YjJXVXWHlQ21odKktg5e"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=O1wUdB7MQbI"
               }
             },
             {
@@ -75,15 +75,19 @@
               "author": "Олег Сыч.",
               "answerText": "FEDUK, BMB SpaceKid — Останься",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/7LopYxge9Ejvgkbf2IT5zp"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=gGMZqR9at3Y"
               }
             },
             {
               "id": "r1-q6",
               "text": "Трек №6",
               "author": "Алена З.",
-              "answerText": "— заполнить"
+              "answerText": "Miyagi & Эндшпиль feat. Al l Bo, Wooshendoo — #Тамада",
+              "media": {
+                "type": "embed",
+                "url": "https://music.yandex.ru/album/24201475/track/109324355"
+              }
             },
             {
               "id": "r1-q7",
@@ -101,8 +105,8 @@
               "author": "Олег Кл.",
               "answerText": "dudeontheguitar, jeltoksan., Daiynball, Ruslan Tai — Obal oilar-ai",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/2juNYzGgg0xI0h3C403bQN"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=djjl5dvLmS8"
               }
             },
             {
@@ -121,8 +125,8 @@
               "author": "Олег Сыч.",
               "answerText": "Хаски — Божья коровка",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/5oFWQXps9jXaK9mGuxmrk1"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=OH63DZr4T5s"
               }
             },
             {
@@ -131,8 +135,8 @@
               "author": "Лиза Ф.",
               "answerText": "О!нет — Не переживай",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/3q5jKdmkn3vnW6nyzGZkJk"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=_gas7Ug2154"
               }
             },
             {
@@ -141,8 +145,8 @@
               "author": "Олег Кл.",
               "answerText": "Charlie Noordewier — Joy and Despair (Acoustic)",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/7Fjwn5oH6QcjrkHKCCfZyA"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=OpxR0B4bhco"
               }
             },
             {
@@ -158,12 +162,6 @@
             {
               "id": "r1-q14",
               "text": "Трек №14",
-              "author": "Алена З.",
-              "answerText": "— заполнить"
-            },
-            {
-              "id": "r1-q15",
-              "text": "Трек №15",
               "author": "Саша О.",
               "answerText": "FINNE — My Moon My Man (кавер на Feist)",
               "media": {
@@ -172,18 +170,18 @@
               }
             },
             {
-              "id": "r1-q16",
-              "text": "Трек №16",
+              "id": "r1-q15",
+              "text": "Трек №15",
               "author": "Артём Кл.",
               "answerText": "Travis Scott — Burn This Shit Down (GTA VI)",
               "media": {
-                "type": "embed",
-                "url": "https://open.spotify.com/track/30YpKShBDGUAGfUx2BfVIb"
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=2sUhJahVWyQ"
               }
             },
             {
-              "id": "r1-q17",
-              "text": "Трек №17",
+              "id": "r1-q16",
+              "text": "Трек №16",
               "author": "Полина М.",
               "answerText": "Marvin Gaye, Tammi Terrell — Ain’t No Mountain High Enough",
               "media": {
@@ -192,8 +190,8 @@
               }
             },
             {
-              "id": "r1-q18",
-              "text": "Трек №18",
+              "id": "r1-q17",
+              "text": "Трек №17",
               "author": "Олег Саб.",
               "answerText": "Доктор Александров — Stop Narcotics",
               "media": {
@@ -214,110 +212,154 @@
       "rulesText": "Темы от друзей, каждый вопрос стоит от 1 до 5 баллов — это его номинал.\nПеред вопросом каждая команда решает, кто она сегодня.",
       "categories": [
         {
-          "id": "r2-c1",
-          "title": "Поздравляю, вы банкрот",
-          "questions": [
-            {
-              "id": "r2-c1-q1",
-              "price": 1,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
-            },
-            {
-              "id": "r2-c1-q2",
-              "price": 2,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
-            },
-            {
-              "id": "r2-c1-q3",
-              "price": 3,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
-            },
-            {
-              "id": "r2-c1-q4",
-              "price": 4,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
-            },
-            {
-              "id": "r2-c1-q5",
-              "price": 5,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
-            }
-          ]
-        },
-        {
           "id": "r2-c2",
           "title": "Дыцн-дыцн",
           "questions": [
             {
               "id": "r2-c2-q1",
               "price": 1,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "",
+              "media": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/vcyzEYlQaOA"
+              },
+              "answerMedia": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/vcyzEYlQaOA"
+              }
             },
             {
               "id": "r2-c2-q2",
               "price": 2,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "",
+              "media": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/v0sU0bLuY4g"
+              },
+              "answerMedia": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/v0sU0bLuY4g"
+              }
             },
             {
               "id": "r2-c2-q3",
               "price": 3,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "",
+              "media": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/fXy77M_36W0"
+              },
+              "answerMedia": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/fXy77M_36W0"
+              }
             },
             {
               "id": "r2-c2-q4",
               "price": 4,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "",
+              "media": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/pxGhVWftoA8"
+              },
+              "answerMedia": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/pxGhVWftoA8"
+              }
             },
             {
               "id": "r2-c2-q5",
               "price": 5,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "",
+              "media": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/KT3YoFxr22w"
+              },
+              "answerMedia": {
+                "type": "youtube",
+                "url": "https://www.youtube.com/shorts/KT3YoFxr22w"
+              }
             }
           ]
         },
         {
-          "id": "r2-c3",
-          "title": "Привет Барби",
+          "id": "r2-c6",
+          "title": "Заведение по вывеске",
           "questions": [
             {
-              "id": "r2-c3-q1",
+              "id": "r2-c6-q1",
               "price": 1,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Нигора",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/1-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/1-answer.jpg"
+              }
             },
             {
-              "id": "r2-c3-q2",
+              "id": "r2-c6-q2",
               "price": 2,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Кафе «Мадина»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/2-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/2-answer.jpg"
+              }
             },
             {
-              "id": "r2-c3-q3",
+              "id": "r2-c6-q3",
               "price": 3,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Кебаб Кинг",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/3-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/3-answer.jpg"
+              }
             },
             {
-              "id": "r2-c3-q4",
+              "id": "r2-c6-q4",
               "price": 4,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Югославия Гриль",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/4-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/4-answer.jpg"
+              }
             },
             {
-              "id": "r2-c3-q5",
+              "id": "r2-c6-q5",
               "price": 5,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ара Жарит",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/5-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/vyveski/5-answer.jpg"
+              }
             }
           ]
         },
@@ -328,32 +370,72 @@
             {
               "id": "r2-c4-q1",
               "price": 1,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ёлки 1914 (Ёлки 4)",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/elki/1.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/elki/1.jpg"
+              }
             },
             {
               "id": "r2-c4-q2",
               "price": 2,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ёлки 3",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/elki/2.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/elki/2.jpg"
+              }
             },
             {
               "id": "r2-c4-q3",
               "price": 3,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ёлки лохматые",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/elki/3.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/elki/3.jpg"
+              }
             },
             {
               "id": "r2-c4-q4",
               "price": 4,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ёлки 10",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/elki/4.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/elki/4.jpg"
+              }
             },
             {
               "id": "r2-c4-q5",
               "price": 5,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "",
+              "answerText": "Ёлки 12",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/elki/5.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/elki/5.jpg"
+              }
             }
           ]
         },
@@ -364,32 +446,152 @@
             {
               "id": "r2-c5-q1",
               "price": 1,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Где находится Ромашковая долина?",
+              "options": [
+                "Куршская коса, Россия",
+                "Полуостров Истрия, Хорватия",
+                "Полуостров Луштица, Черногория",
+                "Остров Корфу, Греция"
+              ],
+              "answerText": "Полуостров Луштица, Черногория",
+              "answerMedia": {
+                "type": "instagram",
+                "url": "https://www.instagram.com/p/DSvPU3RjT9D/"
+              }
             },
             {
               "id": "r2-c5-q2",
               "price": 2,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Про кого речь?\n\nРодился и проживал в Российской империи, в городе Санкт-Петербурге. Впоследствии он принимал участие в Русско-японской войне и Первой мировой, а также в Гражданской войне на стороне сил адмирала Колчака. После поражения Белого движения он эмигрировал в Маньчжурию и проживал в Харбине, занимаясь общественной и культурной деятельностью.",
+              "options": [
+                "Кар-Карыч",
+                "Лосяш",
+                "Копатыч",
+                "Пин"
+              ],
+              "answerText": "Кар-Карыч",
+              "answerMedia": {
+                "type": "instagram",
+                "url": "https://www.instagram.com/p/DSw9eDBDT69/"
+              }
             },
             {
               "id": "r2-c5-q3",
               "price": 3,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Про кого речь?\n\nРодился в 20-х годах прошлого века в городе Белграде. Его имя при рождении — Слободан. В 1941 году, во время оккупации Югославии, он вступил в народно-освободительное движение под руководством Иосипа Броз Тито и участвовал в боевых операциях против оккупационных сил. За годы подпольной борьбы Слободан зарекомендовал себя как дисциплинированный и выносливый боец.",
+              "options": [
+                "Лосяш",
+                "Бараш",
+                "Пин",
+                "Копатыч"
+              ],
+              "answerText": "Копатыч",
+              "answerMedia": {
+                "type": "instagram",
+                "url": "https://www.instagram.com/p/DS4rsl_DW1S/"
+              }
             },
             {
               "id": "r2-c5-q4",
               "price": 4,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Какая страна вторглась в Ромашковую долину в 2026 году?",
+              "options": [
+                "Албания",
+                "США",
+                "Италия",
+                "Великобритания"
+              ],
+              "answerText": "США",
+              "answerMedia": {
+                "type": "instagram",
+                "url": "https://www.instagram.com/p/DU-jQsrjQ7f/"
+              }
             },
             {
               "id": "r2-c5-q5",
               "price": 5,
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "О каком продукте идёт речь?\n\nИзвестный ТОВАР запрещён к импорту и производству в США. Несмотря на это, Смешарики не собирались отказываться от такого прибыльного рынка.\nДолгое время ЭТО производили в Ромашковой долине и морем доставляли на Кубу. Там его принимал местный картель и через своих посредников переправлял во Флориду. Но Смешариков не устраивала зависимость от морских перевозок через Атлантику, поэтому в 2010 году они решили перенести производство на территорию Кубы.\nВ глубине джунглей было построено огромное производство, замаскированное под обычную ферму…",
+              "answerText": "Мёд",
+              "answerMedia": {
+                "type": "instagram",
+                "url": "https://www.instagram.com/p/DaxW0MFNCjC/"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r2-c7",
+          "title": "Планировочку надо поправить",
+          "questions": [
+            {
+              "id": "r2-c7-q1",
+              "price": 1,
+              "text": "",
+              "answerText": "«Друзья»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/1-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/1-answer.jpg"
+              }
+            },
+            {
+              "id": "r2-c7-q2",
+              "price": 2,
+              "text": "",
+              "answerText": "«Как я встретил вашу маму»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/2-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/2-answer.jpg"
+              }
+            },
+            {
+              "id": "r2-c7-q3",
+              "price": 3,
+              "text": "",
+              "answerText": "CS Mansion",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/3-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/3-answer.jpg"
+              }
+            },
+            {
+              "id": "r2-c7-q4",
+              "price": 4,
+              "text": "",
+              "answerText": "«Ирония судьбы, или С лёгким паром!»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/4-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/4-answer.jpg"
+              }
+            },
+            {
+              "id": "r2-c7-q5",
+              "price": 5,
+              "text": "",
+              "answerText": "«Симпсоны»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/5-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/planirovki/5-answer.jpg"
+              }
             }
           ]
         }
@@ -405,7 +607,7 @@
       "categories": [
         {
           "id": "r3-c1",
-          "title": "Позовите Олега",
+          "title": "Поздравляю, вы банкрот",
           "questions": [
             {
               "id": "r3-c1-q1",
@@ -416,7 +618,7 @@
         },
         {
           "id": "r3-c2",
-          "title": "Заведение по вывеске",
+          "title": "Привет Барби",
           "questions": [
             {
               "id": "r3-c2-q1",
@@ -427,7 +629,7 @@
         },
         {
           "id": "r3-c3",
-          "title": "Валюха, едрит твою",
+          "title": "Позовите Олега",
           "questions": [
             {
               "id": "r3-c3-q1",
@@ -438,7 +640,7 @@
         },
         {
           "id": "r3-c4",
-          "title": "Планировочку надо поправить",
+          "title": "Валюха, едрит твою",
           "questions": [
             {
               "id": "r3-c4-q1",

@@ -1,4 +1,4 @@
-export type MediaType = 'image' | 'audio' | 'video' | 'youtube' | 'embed'
+export type MediaType = 'image' | 'audio' | 'video' | 'youtube' | 'embed' | 'tiktok' | 'instagram'
 
 export type Media = {
   type: MediaType
@@ -29,6 +29,8 @@ export type Question = {
   price?: number
   text: string
   media?: Media
+  /** Варианты ответа: на табло идут под буквами А, Б, В, Г. Правильный — тот, что совпадает с answerText */
+  options?: string[]
   answerText?: string
   answerMedia?: Media
   /** Раунд 1 (music): кто из гостей загадал трек */

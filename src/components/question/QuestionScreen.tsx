@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import type { Round } from '../../types/quiz'
-import { nominalLabel, questionNominal, type QuestionLocation } from '../../lib/gameLogic'
+import { nominalLabel, optionLetter, questionNominal, type QuestionLocation } from '../../lib/gameLogic'
 import { MediaRenderer } from './MediaRenderer'
+import { extractShortsId } from './ShortsPlayer'
 import { SecretMediaPlaceholder } from './SecretMediaPlaceholder'
 import { playSound } from '../../lib/sound'
 import { useCountdown } from '../../lib/useCountdown'
@@ -63,7 +64,9 @@ export function QuestionScreen({
       {question.text && (
         <p
           className={`font-bold max-w-6xl leading-snug whitespace-pre-line ${
-            question.text.length > 220
+            question.text.length > 450 || (question.options && question.text.length > 220)
+              ? 'text-[clamp(1.1rem,1.9vw,2.2rem)]'
+              : question.text.length > 220
               ? 'text-[clamp(1.25rem,2.4vw,2.6rem)]'
               : question.text.length > 110
                 ? 'text-[clamp(1.5rem,3vw,3.2rem)]'
@@ -73,11 +76,21 @@ export function QuestionScreen({
           {question.text}
         </p>
       )}
+      {question.options && question.options.length > 0 && (
+        <div className="grid grid-cols-2 gap-4 w-full max-w-5xl">
+          {question.options.map((option, i) => (
+            <div key={i} className="glass rounded-2xl px-6 py-4 flex items-center gap-4 text-left text-xl md:text-3xl font-bold">
+              <span className="text-quiz-primary font-black">{optionLetter(i)}</span>
+              <span>{option}</span>
+            </div>
+          ))}
+        </div>
+      )}
       {question.media &&
-        (hideSpoilerMedia && (question.media.type === 'youtube' || question.media.type === 'embed') ? (
+        (hideSpoilerMedia && ((question.media.type === 'youtube' && !extractShortsId(question.media.url)) || question.media.type === 'embed') ? (
           <SecretMediaPlaceholder />
         ) : (
-          <MediaRenderer media={question.media} />
+          <MediaRenderer media={question.media} muted={!playSounds} />
         ))}
     </div>
   )

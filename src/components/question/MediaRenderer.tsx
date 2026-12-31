@@ -1,4 +1,7 @@
 import YouTube from 'react-youtube'
+import { InstagramPlayer } from './InstagramPlayer'
+import { ShortsPlayer, extractShortsId } from './ShortsPlayer'
+import { TikTokPlayer } from './TikTokPlayer'
 import type { Media } from '../../types/quiz'
 
 function extractYouTubeId(url: string): string | null {
@@ -17,7 +20,8 @@ function toEmbedUrl(url: string): string {
   return url
 }
 
-export function MediaRenderer({ media }: { media: Media }) {
+/** muted — для пульта: TikTok играет со звуком только на табло, чтобы звук не двоился. */
+export function MediaRenderer({ media, muted = false }: { media: Media; muted?: boolean }) {
   if (!media.url) return null
   switch (media.type) {
     case 'image':
@@ -36,6 +40,8 @@ export function MediaRenderer({ media }: { media: Media }) {
     case 'video':
       return <video src={media.url} controls autoPlay className="max-h-[52vh] max-w-full rounded-xl mx-auto" />
     case 'youtube': {
+      const shortsId = extractShortsId(media.url)
+      if (shortsId) return <ShortsPlayer videoId={shortsId} muted={muted} />
       const videoId = extractYouTubeId(media.url)
       if (!videoId) return <p className="text-red-400">Некорректная YouTube-ссылка</p>
       return (
@@ -54,6 +60,16 @@ export function MediaRenderer({ media }: { media: Media }) {
           />
         </div>
       )
+    }
+    case 'tiktok': {
+      const videoId = media.url.match(/\/(?:video|v1)\/(\d+)/)?.[1]
+      if (!videoId) return <p className="text-red-400">Нужна полная ссылка TikTok вида tiktok.com/@автор/video/…</p>
+      return <TikTokPlayer videoId={videoId} muted={muted} />
+    }
+    case 'instagram': {
+      const postId = media.url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?)\/([\w-]+)/)?.[1]
+      if (!postId) return <p className="text-red-400">Нужна ссылка Instagram вида instagram.com/p/… или /reel/…</p>
+      return <InstagramPlayer postId={postId} />
     }
     case 'embed': {
       const isYandex = media.url.includes('yandex')

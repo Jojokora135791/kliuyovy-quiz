@@ -59,6 +59,16 @@ export function QuestionForm({ question, roundType, onChange }: Props) {
         </Field>
       )}
 
+      {!isMusic && (
+        <Field label="Варианты ответа, по одному в строке (необязательно). Правильный повтори в тексте ответа">
+          <textarea
+            className="input min-h-[4rem]"
+            value={question.options?.join('\n') ?? ''}
+            onChange={(e) => onChange({ options: e.target.value ? e.target.value.split('\n') : undefined })}
+          />
+        </Field>
+      )}
+
       <Field label={isMusic ? 'Исполнитель — название' : 'Текст ответа'}>
         <textarea
           className="input min-h-[4rem]"

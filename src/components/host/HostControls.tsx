@@ -11,6 +11,7 @@ import {
   findQuestionLocation,
   formatDelta,
   getModeLabels,
+  answerLabel,
   questionNominal,
 } from '../../lib/gameLogic'
 
@@ -30,7 +31,7 @@ export function HostControls({ quiz, controller }: { quiz: Quiz; controller: Con
             {location.categoryTitle}
             {getModeLabels(round?.type) && ` · номинал ${questionNominal(location.question, location.index)}`}
           </div>
-          <div className="text-lg font-bold text-quiz-primary">{location.question.answerText || '—'}</div>
+          <div className="text-lg font-bold text-quiz-primary">{answerLabel(location.question) || '—'}</div>
           {location.question.author && (
             <div className="text-sm">
               Загадал(а): <b>{location.question.author}</b>
