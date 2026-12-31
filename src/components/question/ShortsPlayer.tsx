@@ -1,3 +1,5 @@
+import { useUserActivated } from '../../lib/useUserActivated'
+
 /** Ссылка на YouTube Shorts → id ролика, для остальных ссылок null */
 export function extractShortsId(url: string): string | null {
   return url.match(/youtube\.com\/shorts\/([\w-]{6,})/)?.[1] ?? null
@@ -5,10 +7,11 @@ export function extractShortsId(url: string): string | null {
 
 /**
  * Вертикальный YouTube Shorts: крутится по кругу. В отличие от обычного YouTube виден на табло и в вопросе.
- * Звук браузер разрешает только после клика по вкладке: без клика ролик пойдёт молча, а не встанет.
+ * Звук браузер разрешает только после клика по вкладке: без клика ролик пойдёт молча, а после клика перезапустится со звуком.
  */
 export function ShortsPlayer({ videoId, muted }: { videoId: string; muted: boolean }) {
-  const silent = muted || !navigator.userActivation?.hasBeenActive
+  const activated = useUserActivated()
+  const silent = muted || !activated
   const params = new URLSearchParams({
     autoplay: '1',
     mute: silent ? '1' : '0',

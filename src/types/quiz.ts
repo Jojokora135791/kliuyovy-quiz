@@ -23,6 +23,13 @@ export type Theme = {
   overlay?: number
 }
 
+/** Одна из частей вопроса «три в одном»: картинка и/или текст и свой ответ */
+export type QuestionItem = {
+  image?: string
+  text?: string
+  answer: string
+}
+
 export type Question = {
   id: string
   /** Номинал (вес) вопроса, 1–5. Если не задан — порядковый номер в теме. */
@@ -31,6 +38,10 @@ export type Question = {
   media?: Media
   /** Варианты ответа: на табло идут под буквами А, Б, В, Г. Правильный — тот, что совпадает с answerText */
   options?: string[]
+  /** «Три в одном»: части под номерами 1, 2, 3. Если заданы options — их сопоставляют с частями, answerText не нужен */
+  items?: QuestionItem[]
+  /** rows — части строками (цитаты, скриншоты сообщений), иначе карточками в ряд */
+  itemsLayout?: 'rows'
   answerText?: string
   answerMedia?: Media
   /** Раунд 1 (music): кто из гостей загадал трек */
@@ -65,12 +76,16 @@ export type TrickScoring = {
   trickEmpty: number
 }
 
+export type RoundVariant = 'short' | 'long'
+
 export type Round = {
   id: string
   title: string
   type: RoundType
   /** Если задано — раунд играется только в этой комнате. Пусто — во всех комнатах. */
   roomId?: string
+  /** Короткая или длинная концовка: раунды другой версии пропускаются при переходе дальше. Пусто — в обеих */
+  variant?: RoundVariant
   rulesText?: string
   background?: string
   /** Свой таймер раунда, сек (иначе defaultTimerSeconds квиза) */

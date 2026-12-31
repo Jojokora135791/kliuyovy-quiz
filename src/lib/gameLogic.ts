@@ -4,6 +4,7 @@ import type {
   Quiz,
   Round,
   RoundType,
+  RoundVariant,
   RouletteColor,
   Question,
   Team,
@@ -22,6 +23,8 @@ export const DEFAULT_TRICK_SCORING: TrickScoring = {
 
 /** Раунд 1: сколько баллов за угаданного автора и за угаданный трек */
 export const MUSIC_POINTS = { author: 1, track: 1 } as const
+
+export const VARIANT_LABELS: Record<RoundVariant, string> = { short: 'короткая версия', long: 'длинная версия' }
 
 export const ROUND_TYPE_LABELS: Record<Round['type'], string> = {
   music: 'Угадай музыку друга',
@@ -64,7 +67,8 @@ export function isRoundComplete(round: Round, playedIds: string[]) {
 export function getNextRound(quiz: Quiz, roomId: string | null, roundId: string | null | undefined): Round | null {
   const rounds = getRoomRounds(quiz, roomId)
   const idx = roundId ? rounds.findIndex((r) => r.id === roundId) : -1
-  return rounds[idx + 1] ?? null
+  const variant = rounds[idx]?.variant
+  return rounds.slice(idx + 1).find((r) => !variant || !r.variant || r.variant === variant) ?? null
 }
 
 export type QuestionLocation = { round: Round; categoryTitle: string; index: number; question: Question }
@@ -209,7 +213,13 @@ export function optionLetter(index: number) {
 }
 
 /** Ответ с буквой варианта, если у вопроса есть варианты: «Б. Копатыч» */
+export function withOptionLetter(question: Question, answer: string) {
+  const i = question.options?.indexOf(answer) ?? -1
+  return i >= 0 ? `${optionLetter(i)}. ${answer}` : answer
+}
+
+/** Весь ответ одной строкой; у вопроса «три в одном» — по строке на часть. */
 export function answerLabel(question: Question) {
-  const i = question.options?.indexOf(question.answerText ?? '') ?? -1
-  return i >= 0 ? `${optionLetter(i)}. ${question.answerText}` : question.answerText
+  if (question.items) return question.items.map((it, i) => `${i + 1} — ${withOptionLetter(question, it.answer)}`).join('\n')
+  return withOptionLetter(question, question.answerText ?? '')
 }
