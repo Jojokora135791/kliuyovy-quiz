@@ -6,6 +6,7 @@ import { GameStageView } from '../components/GameStageView'
 import { Scoreboard } from '../components/scoreboard/Scoreboard'
 import { shade } from '../lib/theme'
 import { toggleFullscreen } from '../lib/fullscreen'
+import { useUserActivated } from '../lib/useUserActivated'
 
 /**
  * Табло — только для чтения: ни одно действие здесь не должно писать в gameStore.
@@ -13,6 +14,31 @@ import { toggleFullscreen } from '../lib/fullscreen'
  * состояние у ведущего устаревшими данными (единственный источник правды — /host).
  */
 export function DisplayPage() {
+  const activated = useUserActivated()
+  return (
+    <>
+      <DisplayStage />
+      {!activated && <SoundGate />}
+    </>
+  )
+}
+
+/** Без клика по вкладке браузер не даст звук роликам — просим кликнуть один раз до игры. */
+function SoundGate() {
+  return (
+    <button
+      type="button"
+      className="fixed inset-0 z-50 flex items-center justify-center font-quiz bg-black/60 cursor-pointer"
+    >
+      <span className="glass rounded-3xl px-12 py-8 flex flex-col gap-2 text-center">
+        <span className="text-5xl font-black text-quiz-primary">🔊 Включить звук</span>
+        <span className="text-xl opacity-80">Кликни в любом месте — ролики пойдут сразу со звуком</span>
+      </span>
+    </button>
+  )
+}
+
+function DisplayStage() {
   const { quiz, loading, error } = useLoadedQuiz()
   const game = useGameStore()
   const quizList = useQuizStore((s) => s.quizList)

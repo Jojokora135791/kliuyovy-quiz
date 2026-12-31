@@ -9,7 +9,7 @@ export function BetsScreen({ round, location, game }: { round: Round; location: 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full gap-8 px-12 text-center">
       <div className="eyebrow">
-        🎰 Вопрос {position} из {round.categories.length}
+        {round.categories.length > 1 ? `🎰 Вопрос ${position} из ${round.categories.length}` : '🎰 Последняя ставка'}
       </div>
       <h2 className="stage-title text-5xl md:text-7xl leading-tight">{location.categoryTitle}</h2>
       <p className="text-2xl md:text-3xl font-bold">Делайте ваши ставки</p>

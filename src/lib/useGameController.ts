@@ -190,6 +190,16 @@ export function useGameController(quiz: Quiz | null) {
     quiz && game.currentQuestionId && findQuestionLocation(quiz, game.currentQuestionId)?.question.roulette,
   )
 
+  /**
+   * Крутануть рулетку ещё раз. Баллы не засчитаны — перекрутка с теми же ставками,
+   * засчитаны — они остаются, команды делают новые ставки.
+   */
+  const spinAgain = useCallback(() => {
+    if (!game.currentQuestionId || game.currentScreen !== 'answer' || !currentIsRoulette) return
+    if (game.scored) openCasinoBets(game.currentQuestionId)
+    else openQuestion(game.currentQuestionId)
+  }, [game, currentIsRoulette, openCasinoBets, openQuestion])
+
   const advance = useCallback(() => {
     if (!quiz) return
     switch (game.currentScreen) {
@@ -285,5 +295,6 @@ export function useGameController(quiz: Quiz | null) {
     score,
     unscore,
     setBet,
+    spinAgain,
   }
 }

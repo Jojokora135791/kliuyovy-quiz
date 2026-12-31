@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import type { Round } from '../../types/quiz'
 import { answerLabel, type QuestionLocation } from '../../lib/gameLogic'
 import { MediaRenderer } from '../question/MediaRenderer'
+import { QuestionItems } from '../question/QuestionItems'
 import { questionEyebrow } from '../question/QuestionScreen'
 import { playSound } from '../../lib/sound'
 
@@ -25,9 +26,10 @@ export function AnswerScreen({ round, location, revealSoundUrl, playSounds }: Pr
     <div className="flex flex-col items-center justify-center w-full h-full gap-6 px-12 text-center">
       <div className="eyebrow">{questionEyebrow(round, location)} · ответ</div>
       {round.type !== 'music' && question.text && !hideText && (
-        <p className="text-xl md:text-2xl font-medium max-w-4xl opacity-70">{question.text}</p>
+        <p className="text-xl md:text-2xl font-medium max-w-4xl whitespace-pre-line opacity-70">{question.text}</p>
       )}
-      {question.answerText && (
+      {question.items && <QuestionItems question={question} revealed />}
+      {!question.items && question.answerText && (
         <p className={`stage-title max-w-6xl leading-tight ${question.answerMedia?.type === 'instagram' ? 'text-4xl md:text-5xl' : 'text-5xl md:text-7xl'}`}>{answerLabel(question)}</p>
       )}
       {round.type === 'music' && question.author && (

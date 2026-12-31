@@ -1,4 +1,4 @@
-import type { Question, RoundType } from '../../types/quiz'
+import type { Question, QuestionItem, RoundType } from '../../types/quiz'
 import { getModeLabels } from '../../lib/gameLogic'
 import { Field } from './Field'
 import { MediaField } from './MediaField'
@@ -68,6 +68,19 @@ export function QuestionForm({ question, roundType, onChange }: Props) {
           />
         </Field>
       )}
+
+      {question.items?.map((item, i) => {
+        const patchItem = (patch: Partial<QuestionItem>) =>
+          onChange({ items: question.items?.map((it, idx) => (idx === i ? { ...it, ...patch } : it)) })
+        return (
+          <div key={i} className="flex flex-col gap-2 border border-white/10 rounded-lg p-3">
+            <span className="text-sm font-semibold opacity-70">Часть {i + 1}</span>
+            <input className="input" placeholder="Картинка: /media/файл" value={item.image ?? ''} onChange={(e) => patchItem({ image: e.target.value || undefined })} />
+            <input className="input" placeholder="Текст" value={item.text ?? ''} onChange={(e) => patchItem({ text: e.target.value || undefined })} />
+            <input className="input" placeholder="Ответ (повтори вариант, если есть варианты)" value={item.answer} onChange={(e) => patchItem({ answer: e.target.value })} />
+          </div>
+        )
+      })}
 
       <Field label={isMusic ? 'Исполнитель — название' : 'Текст ответа'}>
         <textarea

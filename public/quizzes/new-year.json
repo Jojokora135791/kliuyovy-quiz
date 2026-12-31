@@ -222,11 +222,11 @@
               "answerText": "",
               "media": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/vcyzEYlQaOA"
+                "url": "https://www.youtube.com/shorts/9KpC1n0OtvA"
               },
               "answerMedia": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/vcyzEYlQaOA"
+                "url": "https://www.youtube.com/shorts/9KpC1n0OtvA"
               }
             },
             {
@@ -236,11 +236,11 @@
               "answerText": "",
               "media": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/v0sU0bLuY4g"
+                "url": "https://www.youtube.com/shorts/yOTb2vTmvUY"
               },
               "answerMedia": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/v0sU0bLuY4g"
+                "url": "https://www.youtube.com/shorts/yOTb2vTmvUY"
               }
             },
             {
@@ -250,11 +250,11 @@
               "answerText": "",
               "media": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/fXy77M_36W0"
+                "url": "https://www.youtube.com/shorts/Vmmu6XxriNk"
               },
               "answerMedia": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/fXy77M_36W0"
+                "url": "https://www.youtube.com/shorts/Vmmu6XxriNk"
               }
             },
             {
@@ -264,11 +264,11 @@
               "answerText": "",
               "media": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/pxGhVWftoA8"
+                "url": "https://www.youtube.com/shorts/SgvD9ftzuFk"
               },
               "answerMedia": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/pxGhVWftoA8"
+                "url": "https://www.youtube.com/shorts/SgvD9ftzuFk"
               }
             },
             {
@@ -278,11 +278,11 @@
               "answerText": "",
               "media": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/KT3YoFxr22w"
+                "url": "https://www.youtube.com/shorts/9Ne7HigHGpw"
               },
               "answerMedia": {
                 "type": "youtube",
-                "url": "https://www.youtube.com/shorts/KT3YoFxr22w"
+                "url": "https://www.youtube.com/shorts/9Ne7HigHGpw"
               }
             }
           ]
@@ -555,7 +555,7 @@
               "id": "r2-c7-q3",
               "price": 3,
               "text": "",
-              "answerText": "CS Mansion",
+              "answerText": "«Воронины»",
               "media": {
                 "type": "image",
                 "url": "/media/new-year/planirovki/3-question.jpg"
@@ -603,16 +603,32 @@
       "type": "casino",
       "background": "/media/new-year/bg/city.webp",
       "timerSeconds": 60,
-      "rulesText": "4 вопроса и рулетка.\nПеред вопросом команды узнают тему и ставят сколько угодно баллов. Верно — плюс ставка, неверно — минус ставка.\nВ конце — рулетка: красное и чёрное дают ставку, зеро — ставку ×10.",
+      "rulesText": "4 вопроса и рулетка. В каждом вопросе — сразу три картинки или цитаты.\nПеред вопросом команды узнают тему и ставят сколько угодно баллов. Верно — плюс ставка, неверно — минус ставка.\nВ конце — рулетка: красное и чёрное дают ставку, зеро — ставку ×10.",
       "categories": [
         {
           "id": "r3-c1",
-          "title": "Поздравляю, вы банкрот",
+          "title": "Поздравляем, вы банкрот",
           "questions": [
             {
               "id": "r3-c1-q1",
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Сколько стоит каждый лот?",
+              "items": [
+                {
+                  "image": "/media/new-year/bankrot/1-question.jpg",
+                  "text": "4-комнатная квартира, 320,5 м²",
+                  "answer": "163 330 000 ₽"
+                },
+                {
+                  "image": "/media/new-year/bankrot/2-question.jpg",
+                  "text": "Доильный аппарат на 2 коровы",
+                  "answer": "40 000 ₽"
+                },
+                {
+                  "image": "/media/new-year/bankrot/3-question.jpg",
+                  "text": "Готовый бизнес: шаурма",
+                  "answer": "1 290 000 ₽"
+                }
+              ]
             }
           ]
         },
@@ -622,8 +638,26 @@
           "questions": [
             {
               "id": "r3-c2-q1",
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Где какой мультфильм?",
+              "options": [
+                "«Барби: Лебединое озеро»",
+                "«Барби: Принцесса и Нищенка»",
+                "«Барби и 12 танцующих принцесс»"
+              ],
+              "items": [
+                {
+                  "image": "/media/new-year/barbie/1.jpg",
+                  "answer": "«Барби: Принцесса и Нищенка»"
+                },
+                {
+                  "image": "/media/new-year/barbie/2.jpg",
+                  "answer": "«Барби и 12 танцующих принцесс»"
+                },
+                {
+                  "image": "/media/new-year/barbie/3.jpg",
+                  "answer": "«Барби: Лебединое озеро»"
+                }
+              ]
             }
           ]
         },
@@ -633,8 +667,27 @@
           "questions": [
             {
               "id": "r3-c3-q1",
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "Какой Олег это написал?",
+              "itemsLayout": "rows",
+              "options": [
+                "Олег Сабанцев",
+                "Олег Сычев",
+                "Олег Клюев"
+              ],
+              "items": [
+                {
+                  "image": "/media/new-year/oleg/1.jpg",
+                  "answer": "Олег Сычев"
+                },
+                {
+                  "image": "/media/new-year/oleg/2.jpg",
+                  "answer": "Олег Клюев"
+                },
+                {
+                  "image": "/media/new-year/oleg/3.jpg",
+                  "answer": "Олег Сабанцев"
+                }
+              ]
             }
           ]
         },
@@ -644,8 +697,27 @@
           "questions": [
             {
               "id": "r3-c4-q1",
-              "text": "— заполнить",
-              "answerText": "— заполнить"
+              "text": "«Сваты»: кто это сказал?",
+              "itemsLayout": "rows",
+              "options": [
+                "Валюха",
+                "Иван Будько",
+                "Митяй"
+              ],
+              "items": [
+                {
+                  "text": "«Туда б мозги — тебе б цены не было!»",
+                  "answer": "Иван Будько"
+                },
+                {
+                  "text": "«А шо, мне из дома сигнальные ракеты пускать — „Ваня, выдвигаюсь“?»",
+                  "answer": "Митяй"
+                },
+                {
+                  "text": "«Ты мясо купил, индеец?!»",
+                  "answer": "Валюха"
+                }
+              ]
             }
           ]
         },
@@ -655,6 +727,251 @@
           "questions": [
             {
               "id": "r3-c5-q1",
+              "text": "",
+              "roulette": true
+            }
+          ]
+        }
+      ],
+      "variant": "short"
+    },
+    {
+      "id": "r3-long",
+      "title": "Раунд 3. Последний мандарин",
+      "type": "santaOrGrinch",
+      "variant": "long",
+      "background": "/media/new-year/bg/city.webp",
+      "timerSeconds": 30,
+      "rulesText": "Механика та же, что во втором раунде, но ставки выше: вопросы стоят от 2 до 10 баллов.\nПеред вопросом каждая команда решает, кто она сегодня.",
+      "categories": [
+        {
+          "id": "r3-long-c1",
+          "title": "Поздравляем, вы банкрот",
+          "questions": [
+            {
+              "id": "r3-long-c1-q1",
+              "price": 2,
+              "text": "Сколько это стоит?",
+              "answerText": "163 330 000 ₽",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/1-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/1-answer.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c1-q2",
+              "price": 4,
+              "text": "Сколько это стоит?",
+              "answerText": "40 000 ₽",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/2-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/2-answer.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c1-q3",
+              "price": 6,
+              "text": "Сколько это стоит?",
+              "answerText": "1 290 000 ₽",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/3-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/3-answer.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c1-q4",
+              "price": 8,
+              "text": "Сколько это стоит?",
+              "answerText": "11 000 000 ₽",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/4-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/4-answer.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c1-q5",
+              "price": 10,
+              "text": "Сколько это стоит?",
+              "answerText": "30 500 000 ₽",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/5-question.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/bankrot/5-answer.jpg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r3-long-c2",
+          "title": "Привет Барби",
+          "questions": [
+            {
+              "id": "r3-long-c2-q1",
+              "price": 2,
+              "text": "Что это за мультфильм?",
+              "answerText": "«Барби: Принцесса и Нищенка»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/barbie/1.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/barbie/1.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c2-q2",
+              "price": 4,
+              "text": "Что это за мультфильм?",
+              "answerText": "«Барби и 12 танцующих принцесс»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/barbie/2.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/barbie/2.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c2-q3",
+              "price": 6,
+              "text": "Что это за мультфильм?",
+              "answerText": "«Барби: Лебединое озеро»",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/barbie/3.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/barbie/3.jpg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r3-long-c3",
+          "title": "Позовите Олега",
+          "questions": [
+            {
+              "id": "r3-long-c3-q1",
+              "price": 2,
+              "text": "Какой Олег это написал?",
+              "options": [
+                "Олег Сабанцев",
+                "Олег Сычев",
+                "Олег Клюев"
+              ],
+              "answerText": "Олег Сычев",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/oleg/1.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/oleg/1.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c3-q2",
+              "price": 4,
+              "text": "Какой Олег это написал?",
+              "options": [
+                "Олег Сабанцев",
+                "Олег Сычев",
+                "Олег Клюев"
+              ],
+              "answerText": "Олег Клюев",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/oleg/2.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/oleg/2.jpg"
+              }
+            },
+            {
+              "id": "r3-long-c3-q3",
+              "price": 6,
+              "text": "Какой Олег это написал?",
+              "options": [
+                "Олег Сабанцев",
+                "Олег Сычев",
+                "Олег Клюев"
+              ],
+              "answerText": "Олег Сабанцев",
+              "media": {
+                "type": "image",
+                "url": "/media/new-year/oleg/3.jpg"
+              },
+              "answerMedia": {
+                "type": "image",
+                "url": "/media/new-year/oleg/3.jpg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r3-long-c4",
+          "title": "Валюха, едрит твою",
+          "questions": [
+            {
+              "id": "r3-long-c4-q1",
+              "price": 2,
+              "text": "Кто это сказал в «Сватах»?\n\n«Туда б мозги — тебе б цены не было!»",
+              "answerText": "Иван Будько"
+            },
+            {
+              "id": "r3-long-c4-q2",
+              "price": 4,
+              "text": "Кто это сказал в «Сватах»?\n\n«А шо, мне из дома сигнальные ракеты пускать — „Ваня, выдвигаюсь“?»",
+              "answerText": "Митяй"
+            },
+            {
+              "id": "r3-long-c4-q3",
+              "price": 6,
+              "text": "Кто это сказал в «Сватах»?\n\n«Ты мясо купил, индеец?!»",
+              "answerText": "Валюха"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-long",
+      "title": "Финал. Рулетка",
+      "type": "casino",
+      "variant": "long",
+      "background": "/media/new-year/bg/city.webp",
+      "timerSeconds": 60,
+      "rulesText": "Один запуск рулетки решает всё.\nСтавьте сколько угодно баллов: красное и чёрное дают ставку, зеро — ставку ×10. Не угадали — ставка сгорает.",
+      "categories": [
+        {
+          "id": "final-long-c1",
+          "title": "Обмануть эту гребаную ракетку",
+          "questions": [
+            {
+              "id": "final-long-c1-q1",
               "text": "",
               "roulette": true
             }

@@ -10,7 +10,7 @@ import { HostControls } from '../components/host/HostControls'
 import { toggleFullscreen } from '../lib/fullscreen'
 import { BackgroundMusic } from '../components/host/BackgroundMusic'
 import { shade } from '../lib/theme'
-import { getRoomRounds, isPickScreen } from '../lib/gameLogic'
+import { getRoomRounds, isPickScreen, VARIANT_LABELS } from '../lib/gameLogic'
 
 export function HostPage() {
   const { quiz, loading, error } = useLoadedQuiz()
@@ -157,6 +157,7 @@ function RoundJump({
       {rounds.map((r) => (
         <option key={r.id} value={r.id}>
           {r.title}
+          {r.variant && ` — ${VARIANT_LABELS[r.variant]}`}
         </option>
       ))}
     </select>

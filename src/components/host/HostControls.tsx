@@ -31,7 +31,7 @@ export function HostControls({ quiz, controller }: { quiz: Quiz; controller: Con
             {location.categoryTitle}
             {getModeLabels(round?.type) && ` · номинал ${questionNominal(location.question, location.index)}`}
           </div>
-          <div className="text-lg font-bold text-quiz-primary">{answerLabel(location.question) || '—'}</div>
+          <div className="text-lg font-bold whitespace-pre-line text-quiz-primary">{answerLabel(location.question) || '—'}</div>
           {location.question.author && (
             <div className="text-sm">
               Загадал(а): <b>{location.question.author}</b>
@@ -157,7 +157,7 @@ const RESULTS: { value: AnswerResult; label: string; on: string }[] = [
 ]
 
 function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller }) {
-  const { game, round, setResult, score, unscore } = controller
+  const { game, round, setResult, score, unscore, spinAgain } = controller
   if (!round) return null
   const isCasino = round.type === 'casino'
   const modes = getModeLabels(round.type)
@@ -218,6 +218,16 @@ function ResultsPanel({ quiz, controller }: { quiz: Quiz; controller: Controller
         <button className="btn-primary" onClick={score}>
           Засчитать баллы
         </button>
+      )}
+      {spin && (
+        <>
+          <button className="btn-secondary" onClick={spinAgain}>
+            🎰 {game.scored ? 'Крутануть ещё раз — новые ставки' : 'Перекрутить с теми же ставками'}
+          </button>
+          <div className="text-xs opacity-60">
+            {game.scored ? 'Начисленные баллы останутся.' : 'Этот результат не засчитается.'}
+          </div>
+        </>
       )}
     </Panel>
   )

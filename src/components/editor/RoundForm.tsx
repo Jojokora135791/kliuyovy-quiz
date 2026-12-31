@@ -1,4 +1,4 @@
-import type { Room, Round, RoundType, TrickScoring } from '../../types/quiz'
+import type { Room, Round, RoundType, RoundVariant, TrickScoring } from '../../types/quiz'
 import { DEFAULT_TRICK_SCORING, ROUND_TYPE_LABELS } from '../../lib/gameLogic'
 import { Field } from './Field'
 
@@ -58,6 +58,18 @@ export function RoundForm({ round, rooms, onChange }: Props) {
               Только «{r.title}»
             </option>
           ))}
+        </select>
+      </Field>
+
+      <Field label="Версия концовки">
+        <select
+          className="input"
+          value={round.variant ?? ''}
+          onChange={(e) => onChange({ variant: (e.target.value || undefined) as RoundVariant | undefined })}
+        >
+          <option value="">Любая (раунд играется всегда)</option>
+          <option value="short">Только короткая</option>
+          <option value="long">Только длинная</option>
         </select>
       </Field>
 

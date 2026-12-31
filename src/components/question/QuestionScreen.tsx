@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import type { Round } from '../../types/quiz'
 import { nominalLabel, optionLetter, questionNominal, type QuestionLocation } from '../../lib/gameLogic'
 import { MediaRenderer } from './MediaRenderer'
+import { QuestionItems } from './QuestionItems'
 import { extractShortsId } from './ShortsPlayer'
 import { SecretMediaPlaceholder } from './SecretMediaPlaceholder'
 import { playSound } from '../../lib/sound'
@@ -50,7 +51,7 @@ export function QuestionScreen({
   }, [question.id])
 
   return (
-    <div className="relative flex flex-col items-center justify-center w-full h-full gap-8 px-12 text-center">
+    <div className={`relative flex flex-col items-center justify-center w-full h-full ${question.items ? 'gap-5' : 'gap-8'} px-12 text-center`}>
       <div className="eyebrow">{questionEyebrow(round, location)}</div>
       {remaining !== null && (
         <div
@@ -76,8 +77,9 @@ export function QuestionScreen({
           {question.text}
         </p>
       )}
+      {question.items && <QuestionItems question={question} />}
       {question.options && question.options.length > 0 && (
-        <div className="grid grid-cols-2 gap-4 w-full max-w-5xl">
+        <div className={`grid gap-4 w-full ${question.options.length === 3 ? 'grid-cols-3 max-w-7xl' : 'grid-cols-2 max-w-5xl'}`}>
           {question.options.map((option, i) => (
             <div key={i} className="glass rounded-2xl px-6 py-4 flex items-center gap-4 text-left text-xl md:text-3xl font-bold">
               <span className="text-quiz-primary font-black">{optionLetter(i)}</span>
